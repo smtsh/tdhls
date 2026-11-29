@@ -1,4 +1,4 @@
-import type { HlsConfig } from 'hls.js';
+import type { HlsConfig } from "hls.js";
 
 /**
  * hls.js only jumps to the live sync point inside the playlist window when playback is
@@ -27,7 +27,7 @@ export function buildHlsConfig(delaySec: number): Partial<HlsConfig> {
     // Delayed viewing, not LL-HLS: skip part loading and related edge chase.
     lowLatencyMode: false,
     // When hls.js must recover, prefer the next buffered range over the live sync point.
-    liveSyncMode: 'buffered',
+    liveSyncMode: "buffered",
     maxBufferLength: Math.max(30, delaySec),
     maxMaxBufferLength: Math.max(60, 2 * delaySec),
   };

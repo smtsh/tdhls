@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, renderHook } from "@testing-library/react";
 
-import { useAutoHideControls } from '@/hooks/useAutoHideControls';
+import { useAutoHideControls } from "@/hooks/useAutoHideControls";
 
 function setup(initiallyEnabled = true) {
   return renderHook(({ enabled }) => useAutoHideControls(enabled), {
@@ -11,9 +11,13 @@ function setup(initiallyEnabled = true) {
 
 const IDLE_MS = 10_000;
 
-const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+const advance = (ms: number) => {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+};
 
-describe('useAutoHideControls', () => {
+describe("useAutoHideControls", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -22,7 +26,7 @@ describe('useAutoHideControls', () => {
     vi.useRealTimers();
   });
 
-  it('hides the controls after 10 seconds without activity', () => {
+  it("hides the controls after 10 seconds without activity", () => {
     const { result } = setup();
 
     advance(IDLE_MS - 1);
@@ -32,7 +36,7 @@ describe('useAutoHideControls', () => {
     expect(result.current.visible).toBe(false);
   });
 
-  it('never hides while disabled', () => {
+  it("never hides while disabled", () => {
     const { result } = setup(false);
 
     advance(IDLE_MS * 2);
@@ -40,7 +44,7 @@ describe('useAutoHideControls', () => {
     expect(result.current.visible).toBe(true);
   });
 
-  it('reveals hidden controls on activity and restarts the idle timer', () => {
+  it("reveals hidden controls on activity and restarts the idle timer", () => {
     const { result } = setup();
     advance(IDLE_MS);
 
@@ -53,7 +57,7 @@ describe('useAutoHideControls', () => {
     expect(result.current.visible).toBe(false);
   });
 
-  it('postpones hiding when there is activity while visible', () => {
+  it("postpones hiding when there is activity while visible", () => {
     const { result } = setup();
 
     advance(IDLE_MS - 1);
@@ -65,7 +69,7 @@ describe('useAutoHideControls', () => {
     expect(result.current.visible).toBe(false);
   });
 
-  it('shows the controls again and restarts the timer when re-enabled', () => {
+  it("shows the controls again and restarts the timer when re-enabled", () => {
     const { result, rerender } = setup();
     advance(IDLE_MS);
 

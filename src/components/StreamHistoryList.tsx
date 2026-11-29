@@ -1,15 +1,15 @@
-import { useId } from 'react';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import Typography from '@mui/material/Typography';
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import HistoryIcon from '@mui/icons-material/History';
-import { useTranslation } from 'react-i18next';
+import { useId } from "react";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import Typography from "@mui/material/Typography";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import HistoryIcon from "@mui/icons-material/History";
+import { useTranslation } from "react-i18next";
 
 type StreamHistoryListProps = {
   history: string[];
@@ -32,12 +32,12 @@ export function StreamHistoryList({ history, onPlay, onRemove }: StreamHistoryLi
         color="text.secondary"
         sx={{ mb: 1 }}
       >
-        {t('home.history.title')}
+        {t("home.history.title")}
       </Typography>
       <List
         aria-labelledby={titleId}
         disablePadding
-        sx={{ bgcolor: 'background.paper', borderRadius: 1, overflow: 'hidden' }}
+        sx={{ bgcolor: "background.paper", borderRadius: 1, overflow: "hidden" }}
       >
         {history.map((url) => (
           <ListItem
@@ -46,7 +46,7 @@ export function StreamHistoryList({ history, onPlay, onRemove }: StreamHistoryLi
             secondaryAction={
               <IconButton
                 edge="end"
-                aria-label={t('home.history.remove', { url })}
+                aria-label={t("home.history.remove", { url })}
                 onClick={() => onRemove(url)}
               >
                 <DeleteOutlinedIcon />
@@ -54,7 +54,7 @@ export function StreamHistoryList({ history, onPlay, onRemove }: StreamHistoryLi
             }
           >
             <ListItemButton
-              aria-label={t('home.history.play', { url })}
+              aria-label={t("home.history.play", { url })}
               onClick={() => onPlay(url)}
             >
               <ListItemIcon sx={{ minWidth: 40 }}>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 
 import {
   STREAM_HISTORY_KEY,
@@ -6,17 +6,17 @@ import {
   addStreamHistory,
   readStreamHistory,
   removeStreamHistory,
-} from '@/lib/hls/streamHistory';
+} from "@/lib/hls/streamHistory";
 
 const url = (n: number) => `https://example.com/${n}.m3u8`;
 
-describe('streamHistory', () => {
-  it('is empty when nothing is stored', () => {
+describe("streamHistory", () => {
+  it("is empty when nothing is stored", () => {
     expect(readStreamHistory()).toEqual([]);
   });
 
-  it('ignores corrupt or non-string stored entries', () => {
-    localStorage.setItem(STREAM_HISTORY_KEY, '{not json');
+  it("ignores corrupt or non-string stored entries", () => {
+    localStorage.setItem(STREAM_HISTORY_KEY, "{not json");
     expect(readStreamHistory()).toEqual([]);
 
     localStorage.setItem(STREAM_HISTORY_KEY, JSON.stringify({ url: url(1) }));
@@ -26,7 +26,7 @@ describe('streamHistory', () => {
     expect(readStreamHistory()).toEqual([url(1), url(2)]);
   });
 
-  it('adds the newest URL first and persists it', () => {
+  it("adds the newest URL first and persists it", () => {
     addStreamHistory(url(1));
     const history = addStreamHistory(url(2));
 
@@ -34,7 +34,7 @@ describe('streamHistory', () => {
     expect(readStreamHistory()).toEqual([url(2), url(1)]);
   });
 
-  it('moves a repeated URL to the top instead of duplicating it', () => {
+  it("moves a repeated URL to the top instead of duplicating it", () => {
     addStreamHistory(url(1));
     addStreamHistory(url(2));
 
@@ -52,7 +52,7 @@ describe('streamHistory', () => {
     expect(history).not.toContain(url(2));
   });
 
-  it('removes a URL', () => {
+  it("removes a URL", () => {
     addStreamHistory(url(1));
     addStreamHistory(url(2));
 

@@ -1,19 +1,19 @@
-import Container from '@mui/material/Container';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormLabel from '@mui/material/FormLabel';
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
-import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import Container from "@mui/material/Container";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormLabel from "@mui/material/FormLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-import { isLiveDelay, LIVE_DELAY_OPTIONS } from '@/lib/hls/playerPrefs';
-import { getUrlFunctionCompileError } from '@/lib/hls/urlFunction';
-import { isAppLocale, SUPPORTED_LOCALES } from '@/lib/locale';
-import { useLocaleStore } from '@/stores/locale';
-import { usePlayerPrefsStore } from '@/stores/playerPrefs';
+import { isLiveDelay, LIVE_DELAY_OPTIONS } from "@/lib/hls/playerPrefs";
+import { getUrlFunctionCompileError } from "@/lib/hls/urlFunction";
+import { isAppLocale, SUPPORTED_LOCALES } from "@/lib/locale";
+import { useLocaleStore } from "@/stores/locale";
+import { usePlayerPrefsStore } from "@/stores/playerPrefs";
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -30,11 +30,11 @@ export function SettingsPage() {
       sx={(theme) => ({ maxWidth: theme.layout.pageMaxWidth, pt: theme.layout.pageTopInset })}
     >
       <Typography variant="h4" component="h1" sx={{ mb: 3 }}>
-        {t('settings.title')}
+        {t("settings.title")}
       </Typography>
       <Stack spacing={4}>
         <FormControl>
-          <FormLabel id="settings-language-label">{t('settings.language')}</FormLabel>
+          <FormLabel id="settings-language-label">{t("settings.language")}</FormLabel>
           <RadioGroup
             aria-labelledby="settings-language-label"
             row
@@ -54,7 +54,7 @@ export function SettingsPage() {
           </RadioGroup>
         </FormControl>
         <FormControl>
-          <FormLabel id="settings-live-delay-label">{t('settings.liveDelay')}</FormLabel>
+          <FormLabel id="settings-live-delay-label">{t("settings.liveDelay")}</FormLabel>
           <RadioGroup
             aria-labelledby="settings-live-delay-label"
             row
@@ -69,13 +69,13 @@ export function SettingsPage() {
                 key={option}
                 value={option}
                 control={<Radio />}
-                label={t('settings.liveDelayOption', { seconds: option })}
+                label={t("settings.liveDelayOption", { seconds: option })}
               />
             ))}
           </RadioGroup>
         </FormControl>
         <FormControl>
-          <FormLabel id="settings-url-function-label">{t('settings.urlFunction')}</FormLabel>
+          <FormLabel id="settings-url-function-label">{t("settings.urlFunction")}</FormLabel>
           <TextField
             value={urlFunction}
             onChange={(event) => setUrlFunction(event.target.value)}
@@ -85,14 +85,14 @@ export function SettingsPage() {
             error={urlFunctionError != null}
             helperText={
               urlFunctionError != null
-                ? t('settings.urlFunctionError', { message: urlFunctionError })
-                : t('settings.urlFunctionHelp')
+                ? t("settings.urlFunctionError", { message: urlFunctionError })
+                : t("settings.urlFunctionHelp")
             }
             slotProps={{
               htmlInput: {
-                'aria-labelledby': 'settings-url-function-label',
+                "aria-labelledby": "settings-url-function-label",
                 spellCheck: false,
-                style: { fontFamily: 'monospace' },
+                style: { fontFamily: "monospace" },
               },
             }}
             sx={{ mt: 1 }}

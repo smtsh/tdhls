@@ -1,15 +1,15 @@
-import { useState, type FormEvent } from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import { useTranslation } from 'react-i18next';
+import { useState, type FormEvent } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import { useTranslation } from "react-i18next";
 
-import { parseStreamUrl } from '@/lib/hls/streamUrl';
+import { parseStreamUrl } from "@/lib/hls/streamUrl";
 
 export function StreamUrlForm({ onPlay }: { onPlay: (url: string) => void }) {
   const { t } = useTranslation();
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
   const [invalid, setInvalid] = useState(false);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -27,10 +27,10 @@ export function StreamUrlForm({ onPlay }: { onPlay: (url: string) => void }) {
       component="form"
       noValidate
       onSubmit={onSubmit}
-      sx={{ display: 'flex', gap: 2, alignItems: 'flex-start', flexWrap: 'wrap' }}
+      sx={{ display: "flex", gap: 2, alignItems: "flex-start", flexWrap: "wrap" }}
     >
       <TextField
-        label={t('home.urlLabel')}
+        label={t("home.urlLabel")}
         type="url"
         value={value}
         onChange={(event) => {
@@ -38,9 +38,9 @@ export function StreamUrlForm({ onPlay }: { onPlay: (url: string) => void }) {
           setInvalid(false);
         }}
         error={invalid}
-        helperText={invalid ? t('home.invalidUrl') : ' '}
+        helperText={invalid ? t("home.invalidUrl") : " "}
         autoComplete="url"
-        sx={{ flex: '1 1 20rem' }}
+        sx={{ flex: "1 1 20rem" }}
       />
       <Button
         type="submit"
@@ -49,7 +49,7 @@ export function StreamUrlForm({ onPlay }: { onPlay: (url: string) => void }) {
         startIcon={<PlayArrowIcon />}
         sx={{ mt: 0.5 }}
       >
-        {t('home.play')}
+        {t("home.play")}
       </Button>
     </Box>
   );

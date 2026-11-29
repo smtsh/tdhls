@@ -1,7 +1,7 @@
-import { Outlet } from '@tanstack/react-router';
+import { Outlet } from "@tanstack/react-router";
 
-import { AppHeader } from '@/components/AppHeader';
-import '@/styles/app.css';
+import { AppHeader } from "@/components/AppHeader";
+import "@/styles/app.css";
 
 export function AppShell() {
   return (

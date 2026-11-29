@@ -1,6 +1,6 @@
-import { getItem, setItem, type ClientStorage } from '@/lib/clientStorage';
+import { getItem, setItem, type ClientStorage } from "@/lib/clientStorage";
 
-export const STREAM_HISTORY_KEY = 'tdhls.streamHistory';
+export const STREAM_HISTORY_KEY = "tdhls.streamHistory";
 export const STREAM_HISTORY_LIMIT = 10;
 
 /** Stream URLs the user entered and played, most recent first. */
@@ -10,7 +10,7 @@ export function readStreamHistory(storage: ClientStorage = localStorage): string
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((entry): entry is string => typeof entry === 'string');
+    return parsed.filter((entry): entry is string => typeof entry === "string");
   } catch {
     return [];
   }

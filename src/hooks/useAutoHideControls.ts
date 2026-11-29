@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 export const CONTROLS_AUTO_HIDE_MS = 10_000;
 

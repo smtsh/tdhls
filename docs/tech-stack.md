@@ -14,7 +14,7 @@ tdhls is a React SPA (Vite) at the repo root — no separate `api/` or `web/` ap
 | i18n          | react-i18next (en default, zh)                  |
 | UI            | MUI 9 + Emotion + Material Icons                |
 | HLS           | hls.js (MSE) with native HLS fallback           |
-| Lint / format | oxlint + oxfmt (`@mengtaoxin/oxc-config`)       |
+| Lint / format | oxlint + oxfmt (`@smtsh/oxc-config`)            |
 | Unit tests    | Vitest + Testing Library + jsdom                |
 | Coverage      | `@vitest/coverage-v8` (`npm run test:coverage`) |
 | E2E           | Playwright                                      |

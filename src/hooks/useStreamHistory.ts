@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-import { addStreamHistory, readStreamHistory, removeStreamHistory } from '@/lib/hls/streamHistory';
+import { addStreamHistory, readStreamHistory, removeStreamHistory } from "@/lib/hls/streamHistory";
 
 export function useStreamHistory() {
   const [history, setHistory] = useState(readStreamHistory);

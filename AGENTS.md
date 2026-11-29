@@ -15,4 +15,4 @@ Personal HLS player SPA: paste an `.m3u8` URL and watch in the browser (VOD and 
 - Style, MUI, i18n → [docs/conventions.md](docs/conventions.md)
 - Stack and versions → [docs/tech-stack.md](docs/tech-stack.md)
 
-Install notes: `@mengtaoxin/oxc-config` comes from GitHub Packages. Set `NODE_AUTH_TOKEN` (PAT with `read:packages`) so `.npmrc` can fetch `@mengtaoxin/*`.
+Install notes: `@smtsh/oxc-config` comes from GitHub Packages. Set `NODE_AUTH_TOKEN` (PAT with `read:packages`) so `.npmrc` can fetch `@smtsh/*` and `@mengtaoxin/*`.

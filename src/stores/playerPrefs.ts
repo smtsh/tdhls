@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 import {
   resolvePlayerPrefs,
@@ -7,7 +7,7 @@ import {
   writeUrlFunction,
   type LiveDelay,
   type PlayerPrefs,
-} from '@/lib/hls/playerPrefs';
+} from "@/lib/hls/playerPrefs";
 
 type PlayerPrefsState = PlayerPrefs & {
   setLiveDelay: (value: LiveDelay) => void;

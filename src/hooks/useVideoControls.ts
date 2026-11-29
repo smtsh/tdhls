@@ -1,6 +1,6 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from "react";
 
-import { usePlayerPrefsStore } from '@/stores/playerPrefs';
+import { usePlayerPrefsStore } from "@/stores/playerPrefs";
 
 type PlaybackState = {
   paused: boolean;
@@ -8,7 +8,7 @@ type PlaybackState = {
   duration: number;
 };
 
-const PLAYBACK_EVENTS = ['play', 'pause', 'timeupdate', 'durationchange', 'loadedmetadata'];
+const PLAYBACK_EVENTS = ["play", "pause", "timeupdate", "durationchange", "loadedmetadata"];
 
 export function useVideoControls(
   videoRef: RefObject<HTMLVideoElement | null>,
@@ -52,8 +52,8 @@ export function useVideoControls(
         document.fullscreenElement != null && document.fullscreenElement === containerRef.current,
       );
     };
-    document.addEventListener('fullscreenchange', onChange);
-    return () => document.removeEventListener('fullscreenchange', onChange);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
   }, [containerRef]);
 
   const togglePlay = () => {
