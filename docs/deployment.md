@@ -21,12 +21,12 @@ While Vercel remains **Git-connected**, a push to `main` can trigger **both** Ve
 
 Add these in the repository **Settings → Secrets and variables → Actions** (never commit values).
 
-| Secret              | Purpose                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------- |
-| `VERCEL_TOKEN`      | Vercel token with deploy access for the linked team/project                                             |
-| `VERCEL_ORG_ID`     | Team ID (`team_…`) for the Vercel team that owns project **tdhls**                                      |
-| `VERCEL_PROJECT_ID` | Project ID (`prj_…`) for **tdhls**                                                                      |
-| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` for `@mengtaoxin/*` on GitHub Packages during `vercel build` / `npm ci` |
+| Secret              | Purpose                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `VERCEL_TOKEN`      | Vercel token with deploy access for the linked team/project                                                                     |
+| `VERCEL_ORG_ID`     | Team ID (`team_…`) for the Vercel team that owns project **tdhls**                                                              |
+| `VERCEL_PROJECT_ID` | Project ID (`prj_…`) for **tdhls**                                                                                              |
+| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` for `@smtsh/oxc-config` and `@mengtaoxin/*` on GitHub Packages during `vercel build` / `npm ci` |
 
 `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` can be copied from `.vercel/project.json` after `npx vercel link` locally (folder is gitignored).
 

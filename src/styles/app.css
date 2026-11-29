@@ -27,7 +27,7 @@ body {
 
 .tdhls-app input,
 .tdhls-app textarea,
-.tdhls-app [contenteditable='true'] {
+.tdhls-app [contenteditable="true"] {
   -webkit-user-select: text;
   user-select: text;
 }

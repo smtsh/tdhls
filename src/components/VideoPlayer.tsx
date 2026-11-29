@@ -1,14 +1,14 @@
-import { useRef, type KeyboardEvent } from 'react';
-import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
-import { useTranslation } from 'react-i18next';
+import { useRef, type KeyboardEvent } from "react";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import { alpha } from "@mui/material/styles";
+import { useTranslation } from "react-i18next";
 
-import { PlayerControls } from '@/components/PlayerControls';
-import { useAutoHideControls } from '@/hooks/useAutoHideControls';
-import { useHlsPlayer } from '@/hooks/useHlsPlayer';
-import { useVideoControls } from '@/hooks/useVideoControls';
-import { usePlayerPrefsStore } from '@/stores/playerPrefs';
+import { PlayerControls } from "@/components/PlayerControls";
+import { useAutoHideControls } from "@/hooks/useAutoHideControls";
+import { useHlsPlayer } from "@/hooks/useHlsPlayer";
+import { useVideoControls } from "@/hooks/useVideoControls";
+import { usePlayerPrefsStore } from "@/stores/playerPrefs";
 
 export function VideoPlayer({ url, onBackToLive }: { url: string; onBackToLive: () => void }) {
   const { t } = useTranslation();
@@ -23,10 +23,10 @@ export function VideoPlayer({ url, onBackToLive }: { url: string; onBackToLive: 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     autoHide.reveal();
     // Space on a focused button already activates that button.
-    if (event.key === ' ' && event.target === event.currentTarget) {
+    if (event.key === " " && event.target === event.currentTarget) {
       event.preventDefault();
       controls.togglePlay();
-    } else if (event.key === 'm' || event.key === 'M') {
+    } else if (event.key === "m" || event.key === "M") {
       controls.toggleMute();
     }
   };
@@ -36,22 +36,22 @@ export function VideoPlayer({ url, onBackToLive }: { url: string; onBackToLive: 
       <Box
         ref={containerRef}
         role="region"
-        aria-label={t('watch.player')}
+        aria-label={t("watch.player")}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={autoHide.reveal}
         onPointerMove={autoHide.reveal}
         sx={(theme) => ({
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-          bgcolor: 'background.paper',
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+          bgcolor: "background.paper",
           borderRadius: theme.layout.radiusLg,
-          overflow: 'hidden',
-          cursor: controlsHidden ? 'none' : undefined,
-          '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}` },
-          '&:fullscreen': { borderRadius: 0 },
-          '&:fullscreen video': { flex: 1, minHeight: 0, aspectRatio: 'auto' },
+          overflow: "hidden",
+          cursor: controlsHidden ? "none" : undefined,
+          "&:focus-visible": { outline: `2px solid ${theme.palette.primary.main}` },
+          "&:fullscreen": { borderRadius: 0 },
+          "&:fullscreen video": { flex: 1, minHeight: 0, aspectRatio: "auto" },
         })}
       >
         <Box
@@ -61,25 +61,25 @@ export function VideoPlayer({ url, onBackToLive }: { url: string; onBackToLive: 
           autoPlay
           playsInline
           sx={{
-            display: 'block',
-            width: '100%',
-            aspectRatio: '16 / 9',
-            objectFit: 'contain',
-            bgcolor: 'common.black',
+            display: "block",
+            width: "100%",
+            aspectRatio: "16 / 9",
+            objectFit: "contain",
+            bgcolor: "common.black",
           }}
         />
         <Box
           aria-hidden={controlsHidden || undefined}
           inert={controlsHidden}
           sx={(theme) => ({
-            transition: theme.transitions.create(['opacity', 'visibility']),
+            transition: theme.transitions.create(["opacity", "visibility"]),
             ...(controls.isFullscreen && {
-              position: 'absolute',
+              position: "absolute",
               insetInline: 0,
               bottom: 0,
               bgcolor: alpha(theme.palette.background.paper, 0.85),
             }),
-            ...(controlsHidden && { opacity: 0, visibility: 'hidden' }),
+            ...(controlsHidden && { opacity: 0, visibility: "hidden" }),
           })}
         >
           <PlayerControls

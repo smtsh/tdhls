@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { screen } from '@testing-library/react';
+import { describe, expect, it } from "vitest";
+import { screen } from "@testing-library/react";
 
-import { AppShell } from '@/components/AppShell';
-import { TestProviders, renderWithTestRouter } from '@/__tests__/renderWithProviders';
+import { AppShell } from "@/components/AppShell";
+import { TestProviders, renderWithTestRouter } from "@/__tests__/renderWithProviders";
 
-describe('AppShell', () => {
-  it('disables text selection on the app chrome while keeping inputs selectable', async () => {
+describe("AppShell", () => {
+  it("disables text selection on the app chrome while keeping inputs selectable", async () => {
     await renderWithTestRouter({
       rootComponent: () => (
         <TestProviders>
@@ -20,11 +20,11 @@ describe('AppShell', () => {
       ),
     });
 
-    const app = document.querySelector('.tdhls-app');
+    const app = document.querySelector(".tdhls-app");
     expect(app).toBeTruthy();
-    expect(getComputedStyle(app!).userSelect).toBe('none');
+    expect(getComputedStyle(app!).userSelect).toBe("none");
 
-    const input = screen.getByTestId('stream-input');
-    expect(getComputedStyle(input).userSelect).toBe('text');
+    const input = screen.getByTestId("stream-input");
+    expect(getComputedStyle(input).userSelect).toBe("text");
   });
 });

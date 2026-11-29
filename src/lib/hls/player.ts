@@ -1,7 +1,7 @@
-import { buildHlsConfig, LIVE_BUFFER_CONFIG } from '@/lib/hls/hlsConfig';
-import { hlsJsEngine, type HlsEngine } from '@/lib/hls/hlsEngine';
+import { buildHlsConfig, LIVE_BUFFER_CONFIG } from "@/lib/hls/hlsConfig";
+import { hlsJsEngine, type HlsEngine } from "@/lib/hls/hlsEngine";
 
-export type PlayerErrorKind = 'network' | 'media' | 'unsupported';
+export type PlayerErrorKind = "network" | "media" | "unsupported";
 
 export type AttachOptions = {
   liveDelaySec: number;
@@ -17,7 +17,7 @@ export type PlayerHandle = {
   seekToLiveSync: () => void;
 };
 
-const HLS_MIME = 'application/vnd.apple.mpegurl';
+const HLS_MIME = "application/vnd.apple.mpegurl";
 const MEDIA_ERR_NETWORK = 2;
 /** Ignore tiny decoder nudges; larger forward seeks are treated as catch-up. */
 const FORWARD_SEEK_TOLERANCE_SEC = 0.5;
@@ -67,7 +67,7 @@ export function attachStream(
 ): PlayerHandle {
   if (engine.isSupported()) return attachWithHlsJs(video, url, options, engine);
   if (video.canPlayType(HLS_MIME)) return attachNative(video, url, options);
-  options.onError('unsupported');
+  options.onError("unsupported");
   return { destroy: () => {}, getLatency: () => null, seekToLiveSync: () => {} };
 }
 
@@ -165,9 +165,9 @@ function createLiveTracker(
     reverting = false;
   };
 
-  video.addEventListener('play', onPlay);
-  video.addEventListener('timeupdate', onTimeUpdate);
-  video.addEventListener('seeking', onSeeking);
+  video.addEventListener("play", onPlay);
+  video.addEventListener("timeupdate", onTimeUpdate);
+  video.addEventListener("seeking", onSeeking);
 
   return {
     isLive: () => live,
@@ -191,9 +191,9 @@ function createLiveTracker(
       return latencyFloor;
     },
     dispose: () => {
-      video.removeEventListener('play', onPlay);
-      video.removeEventListener('timeupdate', onTimeUpdate);
-      video.removeEventListener('seeking', onSeeking);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      video.removeEventListener("seeking", onSeeking);
     },
   };
 }
@@ -212,12 +212,12 @@ function attachWithHlsJs(
       tracker.setLive(live);
     },
     onFatalError(type) {
-      if (type === 'media' && !recoveredMediaError) {
+      if (type === "media" && !recoveredMediaError) {
         recoveredMediaError = true;
         hls.recoverMediaError();
         return;
       }
-      options.onError(type === 'network' ? 'network' : 'media');
+      options.onError(type === "network" ? "network" : "media");
     },
   });
 
@@ -250,19 +250,19 @@ function attachNative(video: HTMLVideoElement, url: string, options: AttachOptio
     if (live) tracker.seekToLiveSync();
   };
   const onError = () => {
-    options.onError(video.error?.code === MEDIA_ERR_NETWORK ? 'network' : 'media');
+    options.onError(video.error?.code === MEDIA_ERR_NETWORK ? "network" : "media");
   };
 
-  video.addEventListener('loadedmetadata', onLoadedMetadata);
-  video.addEventListener('error', onError);
+  video.addEventListener("loadedmetadata", onLoadedMetadata);
+  video.addEventListener("error", onError);
   video.src = url;
 
   return {
     destroy() {
       tracker.dispose();
-      video.removeEventListener('loadedmetadata', onLoadedMetadata);
-      video.removeEventListener('error', onError);
-      video.removeAttribute('src');
+      video.removeEventListener("loadedmetadata", onLoadedMetadata);
+      video.removeEventListener("error", onError);
+      video.removeAttribute("src");
       video.load();
     },
     getLatency() {

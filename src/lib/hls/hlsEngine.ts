@@ -1,6 +1,6 @@
-import Hls, { ErrorTypes, Events, type HlsConfig } from 'hls.js';
+import Hls, { ErrorTypes, Events, type HlsConfig } from "hls.js";
 
-export type FatalErrorType = 'network' | 'media' | 'other';
+export type FatalErrorType = "network" | "media" | "other";
 
 export type HlsEngineEvents = {
   onLive: (live: boolean) => void;
@@ -23,9 +23,9 @@ export type HlsEngine = {
 };
 
 function toFatalErrorType(type: ErrorTypes): FatalErrorType {
-  if (type === ErrorTypes.NETWORK_ERROR) return 'network';
-  if (type === ErrorTypes.MEDIA_ERROR) return 'media';
-  return 'other';
+  if (type === ErrorTypes.NETWORK_ERROR) return "network";
+  if (type === ErrorTypes.MEDIA_ERROR) return "media";
+  return "other";
 }
 
 export const hlsJsEngine: HlsEngine = {

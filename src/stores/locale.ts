@@ -1,7 +1,7 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import i18n from '@/i18n';
-import { resolveLocale, writeStoredLocale, type AppLocale } from '@/lib/locale';
+import i18n from "@/i18n";
+import { resolveLocale, writeStoredLocale, type AppLocale } from "@/lib/locale";
 
 type LocaleState = {
   locale: AppLocale;

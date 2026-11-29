@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from "react";
 
-import { attachStream, type PlayerErrorKind, type PlayerHandle } from '@/lib/hls/player';
+import { attachStream, type PlayerErrorKind, type PlayerHandle } from "@/lib/hls/player";
 
 const LATENCY_POLL_MS = 1000;
 
@@ -19,7 +19,7 @@ export function useHlsPlayer(
 ) {
   const sourceKey = `${liveDelaySec}|${url}`;
   // Status is tagged with the source it belongs to, so a new url/delay starts from IDLE.
-  const [status, setStatus] = useState<PlayerStatus & { key: string }>({ ...IDLE, key: '' });
+  const [status, setStatus] = useState<PlayerStatus & { key: string }>({ ...IDLE, key: "" });
   const handleRef = useRef<PlayerHandle | null>(null);
 
   useEffect(() => {

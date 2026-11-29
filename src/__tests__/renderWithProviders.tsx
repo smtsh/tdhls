@@ -1,6 +1,6 @@
-import type { ReactElement, ReactNode } from 'react';
-import { render, type RenderOptions } from '@testing-library/react';
-import { CssBaseline, ThemeProvider } from '@mui/material';
+import type { ReactElement, ReactNode } from "react";
+import { render, type RenderOptions } from "@testing-library/react";
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import {
   RouterProvider,
   createMemoryHistory,
@@ -8,11 +8,11 @@ import {
   createRoute,
   createRouter,
   type AnyRouter,
-} from '@tanstack/react-router';
+} from "@tanstack/react-router";
 
-import { muiTheme } from '@/theme/muiTheme';
+import { muiTheme } from "@/theme/muiTheme";
 
-const STUB_PATHS = ['/about', '/watch'] as const;
+const STUB_PATHS = ["/about", "/watch"] as const;
 
 type ProvidersProps = {
   children: ReactNode;
@@ -30,7 +30,7 @@ export function TestProviders({ children, withCssBaseline = true }: ProvidersPro
 
 export function renderWithProviders(
   ui: ReactElement,
-  options?: Omit<RenderOptions, 'wrapper'> & { withCssBaseline?: boolean },
+  options?: Omit<RenderOptions, "wrapper"> & { withCssBaseline?: boolean },
 ) {
   const { withCssBaseline = true, ...renderOptions } = options ?? {};
   return render(ui, {
@@ -52,7 +52,7 @@ export type TestRouterOptions = {
 
 /** Minimal TanStack memory router for components that use Link / useNavigate. */
 export function createTestRouter(options: TestRouterOptions): AnyRouter {
-  const { component: Page, rootComponent, initialEntries = ['/'], extraPaths = [] } = options;
+  const { component: Page, rootComponent, initialEntries = ["/"], extraPaths = [] } = options;
 
   const rootRoute = createRootRoute({
     component:
@@ -66,7 +66,7 @@ export function createTestRouter(options: TestRouterOptions): AnyRouter {
 
   const indexRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: '/',
+    path: "/",
     component: rootComponent ? Page : () => null,
   });
 

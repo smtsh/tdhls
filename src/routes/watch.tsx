@@ -1,8 +1,8 @@
-import { createFileRoute, useLocation } from '@tanstack/react-router';
+import { createFileRoute, useLocation } from "@tanstack/react-router";
 
-import { WatchPage } from '@/components/WatchPage';
+import { WatchPage } from "@/components/WatchPage";
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface HistoryState {
     /** URL the user entered; shown on the watch page and kept out of the address bar. */
     streamUrl?: string;
@@ -13,7 +13,7 @@ declare module '@tanstack/react-router' {
   }
 }
 
-export const Route = createFileRoute('/watch')({
+export const Route = createFileRoute("/watch")({
   component: WatchRoute,
 });
 
@@ -22,8 +22,8 @@ function WatchRoute() {
   const playbackUrl = useLocation({ select: (location) => location.state.playbackUrl });
   return (
     <WatchPage
-      url={typeof streamUrl === 'string' ? streamUrl : ''}
-      playbackUrl={typeof playbackUrl === 'string' ? playbackUrl : undefined}
+      url={typeof streamUrl === "string" ? streamUrl : ""}
+      playbackUrl={typeof playbackUrl === "string" ? playbackUrl : undefined}
     />
   );
 }

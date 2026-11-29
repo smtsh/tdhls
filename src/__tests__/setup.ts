@@ -1,12 +1,12 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach } from 'vitest';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach } from "vitest";
 
-import i18n from '@/i18n';
-import { resolvePlayerPrefs } from '@/lib/hls/playerPrefs';
-import { DEFAULT_LOCALE } from '@/lib/locale';
-import { useLocaleStore } from '@/stores/locale';
-import { usePlayerPrefsStore } from '@/stores/playerPrefs';
+import i18n from "@/i18n";
+import { resolvePlayerPrefs } from "@/lib/hls/playerPrefs";
+import { DEFAULT_LOCALE } from "@/lib/locale";
+import { useLocaleStore } from "@/stores/locale";
+import { usePlayerPrefsStore } from "@/stores/playerPrefs";
 
 afterEach(() => {
   cleanup();
@@ -20,7 +20,7 @@ beforeEach(async () => {
 });
 
 beforeAll(() => {
-  Object.defineProperty(window, 'matchMedia', {
+  Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: (query: string) => ({
       matches: false,
@@ -36,7 +36,7 @@ beforeAll(() => {
 
   // jsdom stubs HTMLMediaElement.play/pause as no-ops that return undefined.
   const pausedByElement = new WeakMap<HTMLMediaElement, boolean>();
-  Object.defineProperty(HTMLMediaElement.prototype, 'paused', {
+  Object.defineProperty(HTMLMediaElement.prototype, "paused", {
     configurable: true,
     enumerable: true,
     get() {
@@ -45,11 +45,11 @@ beforeAll(() => {
   });
   HTMLMediaElement.prototype.play = function play() {
     pausedByElement.set(this, false);
-    this.dispatchEvent(new Event('play'));
+    this.dispatchEvent(new Event("play"));
     return Promise.resolve();
   };
   HTMLMediaElement.prototype.pause = function pause() {
     pausedByElement.set(this, true);
-    this.dispatchEvent(new Event('pause'));
+    this.dispatchEvent(new Event("pause"));
   };
 });

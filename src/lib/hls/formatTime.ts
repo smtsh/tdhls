@@ -1,6 +1,6 @@
-const PLACEHOLDER = '--:--';
+const PLACEHOLDER = "--:--";
 
-const pad2 = (n: number) => String(n).padStart(2, '0');
+const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /** Formats seconds as `m:ss`, or `h:mm:ss` from one hour up. */
 export function formatTime(sec: number): string {
